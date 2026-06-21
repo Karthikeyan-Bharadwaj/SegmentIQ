@@ -1,0 +1,41 @@
+# SegmentIQ configuration.
+seed: 42
+
+data:
+  csv_path: null            # null => synthetic Online-Retail-style transactions
+  customer_column: customer_id
+  date_column: invoice_date
+  amount_column: amount
+  synthetic_customers: 2000
+  synthetic_days: 365
+  observation_split: 0.75   # calibration vs holdout boundary for CLV validation
+
+rfm:
+  scaling: robust           # robust | standard
+
+cluster:
+  method: kmeans            # kmeans (silhouette) | gmm (BIC)
+  k_min: 2
+  k_max: 8
+  random_state: 42
+
+clv:
+  horizon_days: 180
+  discount_rate_annual: 0.10
+  penalizer: 0.0
+
+projection:
+  method: umap              # umap (guarded) | pca fallback
+
+persona:
+  enabled: false            # optional local Ollama persona text; off by default
+  backend: ollama
+  model: llama3
+  host: "http://localhost:11434"
+
+store:
+  db_path: artifacts/segmentiq.db
+
+api:
+  host: "127.0.0.1"
+  port: 8000
